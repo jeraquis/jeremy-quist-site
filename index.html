@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jeremy Quist — Freelance Renewable Energy Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --moss:       #2f4a2a;
+    --moss-deep:  #1f3320;
+    --sage:       #7a9b6e;
+    --sage-soft:  #b8cdaa;
+    --meadow:     #4a6b3a;
+    --leaf:       #6b8a4f;
+    --cream:      #f4ead5;
+    --cream-deep: #e8dcc0;
+    --sun:        #f0b950;
+    --sun-deep:   #d99528;
+    --sky:        #c5dbe0;
+    --sky-deep:   #8fb5bd;
+    --terracotta: #c66b3d;
+    --ink:        #1a2418;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { min-height: 100vh; }
+
+  /* ── Header ── */
+  .header {
+    position: relative;
+    width: 100%;
+    height: min(840px, 100vh);
+    min-height: 720px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #d8e6d0 0%, #c5dbe0 45%, #e8e4cf 75%, #d4cfa8 100%);
+  }
+
+  /* Readability scrim behind hero copy */
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: radial-gradient(
+      ellipse 720px 520px at 24% 52%,
+      rgba(244,234,213,.85) 0%,
+      rgba(244,234,213,.55) 40%,
+      rgba(244,234,213,0) 70%
+    );
+    pointer-events: none;
+  }
+
+  /* ── Hero copy ── */
+  .hero {
+    position: relative;
+    z-index: 15;
+    padding: 80px 48px 0;
+    max-width: 760px;
+  }
+
+  h1.title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(84px, 11.5vw, 180px);
+    line-height: .92;
+    letter-spacing: -0.025em;
+    color: var(--moss-deep);
+    max-width: 14ch;
+    padding-bottom: .18em; /* reserves space so absolute underline doesn't push siblings */
+  }
+  h1.title em {
+    font-style: italic;
+    color: var(--meadow);
+    position: relative;
+    display: inline-block;
+  }
+  h1.title em .underline {
+    position: absolute;
+    left: 0; right: 6%; bottom: .06em;
+    height: .08em;
+    background: var(--sun);
+    transform-origin: left;
+    animation: draw 1.2s .6s cubic-bezier(.7,0,.2,1) both;
+  }
+  @keyframes draw { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+  .subtitle-stack {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .subtitle-stack .sub-1 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.1;
+    color: var(--meadow);
+    letter-spacing: -0.01em;
+  }
+  .subtitle-stack .sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 500;
+    color: var(--moss-deep);
+    letter-spacing: -.005em;
+  }
+  .subtitle-stack .sub-row > span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .subtitle-stack .sub-row .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--meadow);
+    margin-right: 9px;
+    vertical-align: middle;
+    transform: translateY(-2px);
+  }
+  .subtitle-stack .sub-row .alt .dot { background: var(--sun-deep); }
+  .subtitle-stack .sub-row .divider {
+    width: 24px; height: 1px;
+    background: rgba(47,74,42,.3);
+  }
+
+  /* ── Services box ── */
+  .services {
+    margin-top: 120px;
+    padding: 16px 20px 18px;
+    border-radius: 12px;
+    background: rgba(244,234,213,.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(47,74,42,.14);
+    box-shadow: 0 4px 18px -12px rgba(31,51,32,.18);
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .services-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--meadow);
+    opacity: .85;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .services-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(47,74,42,.3), rgba(47,74,42,0));
+    max-width: 140px;
+  }
+  .services-main {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.35;
+    color: var(--moss-deep);
+    letter-spacing: -0.005em;
+  }
+  .services-main strong {
+    font-weight: 400;
+    background: linear-gradient(180deg, transparent 60%, rgba(240,185,80,.45) 60%);
+    padding: 0 2px;
+  }
+  .services-also {
+    margin-top: 22px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--moss-deep);
+    opacity: .72;
+  }
+  .services-also em {
+    font-style: italic;
+    color: var(--meadow);
+    opacity: 1;
+    font-weight: 500;
+  }
+
+  /* ── Animated scene ── */
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .scene svg {
+    position: absolute;
+    width: 100%; height: 100%;
+    display: block;
+  }
+
+  /* Sun */
+  .sun-group { animation: sunDrift 14s ease-in-out infinite alternate; }
+  @keyframes sunDrift { from { transform: translate(0,0) } to { transform: translate(0,-8px) } }
+  .sun-core { animation: sunPulse 5s ease-in-out infinite; }
+  @keyframes sunPulse { 0%,100% { opacity: 1 } 50% { opacity: .85 } }
+  .sun-rays {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sunSpin 80s linear infinite;
+  }
+  @keyframes sunSpin { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+  .ray {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rayPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes rayPulse { 0%,100% { opacity: .3 } 50% { opacity: .95 } }
+
+  /* Clouds */
+  .cloud-1 { animation: drift1 38s linear infinite; }
+  .cloud-2 { animation: drift2 52s linear infinite; }
+  .cloud-3 { animation: drift3 44s linear infinite; }
+  @keyframes drift1 { from { transform: translateX(-160px) } to { transform: translateX(calc(100vw + 160px)) } }
+  @keyframes drift2 { from { transform: translateX(-220px) } to { transform: translateX(calc(100vw + 220px)) } }
+  @keyframes drift3 { from { transform: translateX(-180px) } to { transform: translateX(calc(100vw + 180px)) } }
+
+  /* Turbine */
+  .turbine { transform-box: fill-box; transform-origin: center; }
+  .blades {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin var(--spin, 6s) linear infinite;
+  }
+  @keyframes spin { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+
+  /* Solar panel glints */
+  .glint {
+    animation: glint 3.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes glint { 0%,90%,100% { opacity: 0 } 45% { opacity: .9 } }
+
+  /* Grass sway */
+  .grass-1 { animation: sway 7s ease-in-out infinite alternate; transform-origin: bottom; }
+  .grass-2 { animation: sway 9s -1s ease-in-out infinite alternate; transform-origin: bottom; }
+  @keyframes sway { from { transform: skewX(-2deg) } to { transform: skewX(2deg) } }
+
+  /* ── Responsive ── */
+
+  /* Tablet */
+  @media (max-width: 960px) {
+    .header { height: min(780px, 100vh); min-height: 640px; }
+    .hero { padding: 56px 28px 0; max-width: 560px; }
+    .header::before {
+      background: radial-gradient(
+        ellipse 620px 520px at 22% 50%,
+        rgba(244,234,213,.92) 0%,
+        rgba(244,234,213,.65) 45%,
+        rgba(244,234,213,0) 75%
+      );
+    }
+    .subtitle-stack { margin-top: 36px; }
+    .services { margin-top: 80px; padding: 14px 18px 16px; }
+  }
+
+  /* Mobile — scene stacks above copy on cream background */
+  @media (max-width: 640px) {
+    .header {
+      height: auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+    }
+    .header::before { display: none; }
+
+    .scene {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 42vh;
+      min-height: 280px;
+      max-height: 360px;
+      flex-shrink: 0;
+      order: 1;
+      border-bottom: 1px solid rgba(47,74,42,.1);
+    }
+
+    .hero {
+      order: 2;
+      position: relative;
+      padding: 36px 22px 56px;
+      max-width: 100%;
+    }
+    h1.title {
+      font-size: clamp(56px, 14vw, 88px);
+      line-height: .94;
+    }
+    h1.title .underline { bottom: -2px; height: 6px; }
+
+    .subtitle-stack { margin-top: 24px; gap: 8px; }
+    .subtitle-stack .sub-1 { font-size: clamp(22px, 5.5vw, 46px); }
+    .subtitle-stack .sub-row { font-size: 15px; gap: 10px; margin-top: 6px; }
+    .subtitle-stack .sub-row .divider { width: 18px; }
+
+    .services {
+      margin-top: 56px;
+      padding: 16px 18px 18px;
+      background: rgba(244,234,213,.55);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: block;
+      margin-bottom: 0;
+    }
+    .services-label { font-size: 11.5px; }
+    .services-main { font-size: clamp(20px, 5.2vw, 26px); line-height: 1.3; }
+    .services-also { font-size: 15px; line-height: 1.5; }
+  }
+
+  /* Very narrow */
+  @media (max-width: 380px) {
+    .hero { padding: 28px 18px 48px; }
+    h1.title { font-size: 54px; }
+    .scene { height: 34vh; min-height: 240px; }
+  }
+
+  /* ── Services section ── */
+  .services-section {
+    background: var(--cream);
+    padding: 96px 48px 112px;
+  }
+  .services-section-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .services-section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--meadow);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .services-section-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(47,74,42,.25), rgba(47,74,42,0));
+  }
+
+  .service-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    padding: 36px 40px 40px;
+    background: var(--cream);
+    border: 1px solid rgba(47,74,42,.12);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .service-card:first-child { border-radius: 12px 0 0 0; }
+  .service-card:nth-child(2) { border-radius: 0 12px 0 0; }
+  .service-card:nth-child(3) { border-radius: 0 0 0 12px; }
+  .service-card:last-child { border-radius: 0 0 12px 0; }
+
+  .service-card-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--moss-deep);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .service-card-desc {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: .8;
+    max-width: 42ch;
+  }
+
+  .services-also-row {
+    margin-top: 2px;
+    padding: 28px 40px;
+    border: 1px solid rgba(47,74,42,.12);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(47,74,42,.03);
+  }
+  .services-also-label {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    color: var(--moss);
+    opacity: .7;
+    white-space: nowrap;
+  }
+  .services-also-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+  .services-also-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .services-also-item-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--moss-deep);
+    letter-spacing: -.01em;
+  }
+  .services-also-item-desc {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    opacity: .65;
+    line-height: 1.45;
+    max-width: 28ch;
+  }
+
+  @media (max-width: 760px) {
+    .services-section { padding: 64px 24px 80px; }
+    .service-cards { grid-template-columns: 1fr; gap: 2px; }
+    .service-card:first-child  { border-radius: 12px 12px 0 0; }
+    .service-card:nth-child(2) { border-radius: 0; }
+    .service-card:nth-child(3) { border-radius: 0; }
+    .service-card:last-child   { border-radius: 0; }
+    .services-also-row { border-radius: 0 0 12px 12px; flex-direction: column; gap: 14px; }
+    .service-card { padding: 28px 26px 32px; }
+    .services-also-row { padding: 24px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+
+  <!-- Animated scene -->
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 760" preserveAspectRatio="xMaxYMid slice">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#f0b950" stop-opacity=".6"/>
+          <stop offset="60%"  stop-color="#f0b950" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#f0b950" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hill1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#7a9b6e"/>
+          <stop offset="1" stop-color="#5d7e54"/>
+        </linearGradient>
+        <linearGradient id="hill2" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#4a6b3a"/>
+          <stop offset="1" stop-color="#2f4a2a"/>
+        </linearGradient>
+        <linearGradient id="hill3" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#3a5430"/>
+          <stop offset="1" stop-color="#1f3320"/>
+        </linearGradient>
+        <linearGradient id="panelGrad" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#2a3f5c"/>
+          <stop offset="1" stop-color="#1a2640"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sun -->
+      <g transform="translate(1320,200)">
+        <g class="sun-group">
+          <circle r="120" fill="url(#sunGlow)"/>
+          <g class="sun-rays" stroke="#f0b950" stroke-linecap="round" fill="none">
+            <line class="ray" x1="0" y1="-80" x2="0" y2="-104" stroke-width="3"/>
+            <line class="ray" x1="0" y1="80" x2="0" y2="104" stroke-width="3" style="animation-delay:.2s"/>
+            <line class="ray" x1="-80" y1="0" x2="-104" y2="0" stroke-width="3" style="animation-delay:.4s"/>
+            <line class="ray" x1="80" y1="0" x2="104" y2="0" stroke-width="3" style="animation-delay:.6s"/>
+            <line class="ray" x1="-56" y1="-56" x2="-74" y2="-74" stroke-width="3" style="animation-delay:.1s"/>
+            <line class="ray" x1="56" y1="56" x2="74" y2="74" stroke-width="3" style="animation-delay:.3s"/>
+            <line class="ray" x1="-56" y1="56" x2="-74" y2="74" stroke-width="3" style="animation-delay:.5s"/>
+            <line class="ray" x1="56" y1="-56" x2="74" y2="-74" stroke-width="3" style="animation-delay:.7s"/>
+            <line class="ray" x1="-30" y1="-78" x2="-36" y2="-94" stroke-width="2" style="animation-delay:.85s"/>
+            <line class="ray" x1="30" y1="-78" x2="36" y2="-94" stroke-width="2" style="animation-delay:.15s"/>
+            <line class="ray" x1="-30" y1="78" x2="-36" y2="94" stroke-width="2" style="animation-delay:.55s"/>
+            <line class="ray" x1="30" y1="78" x2="36" y2="94" stroke-width="2" style="animation-delay:.95s"/>
+            <line class="ray" x1="-78" y1="-30" x2="-94" y2="-36" stroke-width="2" style="animation-delay:.25s"/>
+            <line class="ray" x1="-78" y1="30" x2="-94" y2="36" stroke-width="2" style="animation-delay:.65s"/>
+            <line class="ray" x1="78" y1="-30" x2="94" y2="-36" stroke-width="2" style="animation-delay:.45s"/>
+            <line class="ray" x1="78" y1="30" x2="94" y2="36" stroke-width="2" style="animation-delay:.75s"/>
+          </g>
+          <circle class="sun-core" r="62" fill="#f0b950"/>
+          <circle r="62" fill="none" stroke="#d99528" stroke-width="1.5" opacity=".6"/>
+        </g>
+      </g>
+
+      <!-- Clouds -->
+      <g transform="translate(0,130)"><g class="cloud-1" opacity=".75">
+        <ellipse cx="40" cy="14" rx="40" ry="14" fill="#fdfaf2"/>
+        <ellipse cx="70" cy="8"  rx="28" ry="12" fill="#fdfaf2"/>
+        <ellipse cx="20" cy="10" rx="22" ry="10" fill="#fdfaf2"/>
+      </g></g>
+      <g transform="translate(0,90)"><g class="cloud-2" opacity=".6">
+        <ellipse cx="50" cy="14" rx="55" ry="16" fill="#fdfaf2"/>
+        <ellipse cx="90" cy="8"  rx="30" ry="13" fill="#fdfaf2"/>
+      </g></g>
+      <g transform="translate(0,200)"><g class="cloud-3" opacity=".7">
+        <ellipse cx="35" cy="12" rx="36" ry="12" fill="#fdfaf2"/>
+        <ellipse cx="60" cy="6"  rx="22" ry="10" fill="#fdfaf2"/>
+      </g></g>
+
+      <!-- Distant hills -->
+      <path d="M0,460 C220,420 380,440 560,420 C760,398 940,440 1140,418 C1320,398 1480,416 1600,408 L1600,760 L0,760 Z" fill="url(#hill1)"/>
+
+      <!-- Mid hill -->
+      <path d="M0,540 C200,490 420,530 640,500 C880,468 1080,520 1300,498 C1450,484 1540,506 1600,498 L1600,760 L0,760 Z" fill="url(#hill2)"/>
+
+      <!-- Wind turbine (behind panels) -->
+      <g class="turbine" transform="translate(1180,300)" style="--spin:6s">
+        <line x1="0" y1="0" x2="0" y2="340" stroke="#f4ead5" stroke-width="11" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="0" y2="340" stroke="#e8dcc0" stroke-width="3"  stroke-linecap="round" transform="translate(3,0)"/>
+        <!-- nacelle -->
+        <rect x="-22" y="-10" width="36" height="18" rx="6" fill="#f4ead5"/>
+        <rect x="-22" y="-10" width="36" height="18" rx="6" fill="none" stroke="#d8cdb0" stroke-width="1"/>
+        <!-- blades — invisible circle anchors bbox center at hub (0,0) -->
+        <g class="blades">
+          <circle r="176" fill="none" stroke="none"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="#f4ead5"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="#f4ead5" transform="rotate(120 0 0)"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="#f4ead5" transform="rotate(240 0 0)"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="none" stroke="#d8cdb0" stroke-width="1"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="none" stroke="#d8cdb0" stroke-width="1" transform="rotate(120 0 0)"/>
+          <path d="M 0 0 L -8 -160 Q 0 -176 8 -160 Z" fill="none" stroke="#d8cdb0" stroke-width="1" transform="rotate(240 0 0)"/>
+        </g>
+        <!-- hub -->
+        <circle r="10" fill="#2f4a2a"/>
+        <circle r="5"  fill="#f4ead5"/>
+      </g>
+
+      <!-- Large foreground solar panels -->
+      <g transform="translate(950,480)">
+        <!-- Back panel -->
+        <g transform="translate(0,20)">
+          <line x1="40"  y1="92" x2="48"  y2="140" stroke="#1a2418" stroke-width="5" stroke-linecap="round"/>
+          <line x1="200" y1="92" x2="192" y2="140" stroke="#1a2418" stroke-width="5" stroke-linecap="round"/>
+          <line x1="120" y1="92" x2="120" y2="140" stroke="#1a2418" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="0,92 210,92 240,0 30,0" fill="url(#panelGrad)"/>
+          <polygon points="0,92 210,92 240,0 30,0" fill="none" stroke="#0e1729" stroke-width="2"/>
+          <line x1="65"  y1="0" x2="38"  y2="92" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="100" y1="0" x2="78"  y2="92" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="135" y1="0" x2="118" y2="92" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="170" y1="0" x2="158" y2="92" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="205" y1="0" x2="198" y2="92" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="22"  y1="30" x2="222" y2="30" stroke="#3d5478" stroke-width="1.2"/>
+          <line x1="14"  y1="60" x2="216" y2="60" stroke="#3d5478" stroke-width="1.2"/>
+          <polygon class="glint" points="65,8 105,8 92,38 52,38" fill="#fdfaf2" opacity="0"/>
+        </g>
+        <!-- Front panel -->
+        <g transform="translate(170,70)">
+          <line x1="50"  y1="110" x2="58"  y2="170" stroke="#1a2418" stroke-width="6" stroke-linecap="round"/>
+          <line x1="240" y1="110" x2="232" y2="170" stroke="#1a2418" stroke-width="6" stroke-linecap="round"/>
+          <line x1="145" y1="110" x2="145" y2="170" stroke="#1a2418" stroke-width="5" stroke-linecap="round"/>
+          <line x1="38"  y1="118" x2="252" y2="118" stroke="#1a2418" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="0,110 250,110 285,0 35,0" fill="url(#panelGrad)"/>
+          <polygon points="0,110 250,110 285,0 35,0" fill="none" stroke="#0e1729" stroke-width="2.5"/>
+          <line x1="76"  y1="0" x2="46"  y2="110" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="117" y1="0" x2="92"  y2="110" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="158" y1="0" x2="138" y2="110" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="200" y1="0" x2="184" y2="110" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="242" y1="0" x2="230" y2="110" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="26"  y1="36" x2="264" y2="36" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="17"  y1="72" x2="259" y2="72" stroke="#3d5478" stroke-width="1.4"/>
+          <line x1="9"   y1="55" x2="267" y2="55" stroke="#1a2418" stroke-width="1.6"/>
+          <polygon class="glint" points="80,6 130,6 112,46 62,46"   fill="#fdfaf2" opacity="0" style="animation-delay:1.4s"/>
+          <polygon class="glint" points="180,8 220,8 206,40 166,40" fill="#fdfaf2" opacity="0" style="animation-delay:.4s"/>
+        </g>
+      </g>
+
+      <!-- Front hill -->
+      <path d="M0,650 C160,615 340,640 540,625 C760,608 980,644 1200,628 C1380,615 1500,634 1600,628 L1600,760 L0,760 Z" fill="url(#hill3)"/>
+
+      <!-- Foreground grass tufts -->
+      <g transform="translate(80,640)"><g class="grass-1">
+        <path d="M0 20 Q 2 5 4 20 M 6 20 Q 9 2 12 20 M 14 20 Q 17 8 20 20" stroke="#4a6b3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g></g>
+      <g transform="translate(1340,650)"><g class="grass-2">
+        <path d="M0 20 Q 2 5 4 20 M 6 20 Q 9 2 12 20 M 14 20 Q 17 8 20 20 M 22 20 Q 25 4 28 20" stroke="#4a6b3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g></g>
+      <g transform="translate(560,655)"><g class="grass-1" style="animation-delay:-2s">
+        <path d="M0 20 Q 2 5 4 20 M 6 20 Q 9 2 12 20" stroke="#3a5430" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g></g>
+    </svg>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero">
+    <h1 class="title">
+      Jeremy <em>Quist<span class="underline"></span></em>
+    </h1>
+    <div class="subtitle-stack">
+      <div class="sub-1">Freelance Renewable Energy Writer</div>
+      <div class="sub-row">
+        <span><span class="dot"></span>Sustainable Tech</span>
+        <span class="divider"></span>
+        <span class="alt"><span class="dot"></span>Climate Tech</span>
+      </div>
+    </div>
+    <div class="services">
+      <div class="services-label">Services</div>
+      <div class="services-main">
+        <strong>White papers</strong>, <strong>grant writing</strong>, and <strong>content marketing</strong>.
+      </div>
+      <div class="services-also">
+        Also available for <em>ghostwriting</em>, <em>editing</em>, and <em>case studies</em>.
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<section class="services-section">
+  <div class="services-section-inner">
+    <div class="services-section-eyebrow">Services</div>
+
+    <div class="service-cards">
+      <div class="service-card">
+        <div class="service-card-name">White Papers</div>
+        <div class="service-card-desc">I write rigorous, readable research documents that make technical topics and complex ideas understandable to your customers and decision-makers.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-name">Grant Writing</div>
+        <div class="service-card-desc">For startups and orgs pursuing clean energy funding, I create competitive proposals that communicate your technology's impact clearly and compellingly to reviewers.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-name">Content Marketing</div>
+        <div class="service-card-desc">For businesses that want to build a long-term audience, I write articles, newsletters, and web copy that translate what you do into stories people actually want to read, using SEO best practices to bring your audience to you.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-name">Ghostwriting</div>
+        <div class="service-card-desc">Collaborate with a published author on your long-form thought leadership.</div>
+      </div>
+    </div>
+
+    <div class="services-also-row">
+      <div class="services-also-label">I'm also available for:</div>
+      <div class="services-also-items">
+        <div class="services-also-item">
+          <span class="services-also-item-name">Editing</span>
+          <span class="services-also-item-desc">Polish your existing content for continued use.</span>
+        </div>
+        <div class="services-also-item">
+          <span class="services-also-item-name">Case Studies</span>
+          <span class="services-also-item-desc">Customer success stories that show what your technology looks like in the real world.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
